@@ -1,0 +1,113 @@
+<html>
+    <head>
+        <script>
+            document.addEventListener("DOMContentLoaded",
+            function()
+            {
+                const customer_id_tag = document.getElementById("cid");
+                const customer_unit_tag = document.getElementById("cunit");
+                const customer_connection_tag= document.getElementById("connection_type");
+                const bill_calculate_tag = document.getElementById("calculate");
+                const result_tag = document.getElementById("result");
+                result_tag.innerHTML = "Please enter details";
+                bill_calculate_tag.onclick = function ()
+                {
+                    let customer_id = customer_id_tag.value;
+                    let customer_unit = parseInt(customer_unit_tag.value);
+                    let customer_connection = customer_connection_tag.value;
+                    let ans = 0;
+                    if(customer_id && customer_unit && customer_connection)
+                    {
+                        console.log(customer_connection);
+                        if (customer_connection === "1")
+                        {
+                            if (customer_unit >= 0 && customer_unit <= 10)
+                            {
+                                console.log(customer_unit);
+                                ans = customer_unit * 10;
+                            }
+                            else if(customer_unit > 10 && customer_unit <= 100)
+                            {
+                                ans = customer_unit * 20 ;
+                            }
+                            else if (customer_id > 100 && customer_unit <=200 )
+                            {
+                                ans = customer_unit * 60;
+                            }
+                            else
+                            {
+                                ans = customer_unit * 100;
+                            }
+                            result_tag.innerHTML = ans ;
+                        }
+                        else if(customer_connection === "2")
+                        {
+                            if (customer_unit >= 0 && customer_unit <= 10)
+                            {
+                                ans = customer_unit * 5;
+                            }
+                            else if(customer_unit > 10 && customer_unit <= 100)
+                            {
+                                ans = customer_unit * 10 ;
+                            }
+                            else if (customer_id > 100 && customer_unit <=200 )
+                            {
+                                ans = customer_unit * 30;
+                            }
+                            else
+                            {
+                                ans = customer_unit * 80;
+                            }
+                            result_tag.innerHTML = ans ;
+                        }
+                        
+                    }
+                    else
+                    {
+                        result_tag.innerHTML = "Enter the details";
+                    }
+                }        
+            });
+        </script>
+    </head>
+    <body>
+        <form>
+            <table>
+                <tr>
+                    <td>
+                        Customer Id :
+                    </td>
+                    <td>
+                        <input type="text" id="cid">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Number of Unit Used : 
+                    </td>
+                    <td>
+                        <input type="number" id="cunit">
+                    </td>
+                </tr>
+                <tr>
+                    <td>Select Connection Type :</td>
+                    <td>
+                        <select id="connection_type">
+                        <option value="11">Select</option>
+                        <option value = "1">Commercial</option>
+                        <option value="2">House</option>
+                    </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <button type="button" id="calculate">Get Bill</button>
+                    </td>
+                    <td>
+                        <h1 id="result"></h1>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </body>
+</html>
